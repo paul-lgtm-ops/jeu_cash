@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="message"></div>
+    <div id="ittemps"></div>
+    <div id="memory-game" class="memory-game"></div>
+    <script>
+        const objets=['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'];
+        const objetDoubles=objets.concat(objets);
+        function shuffle(array){
+            for(let i=array.length-1; i>0; i--){
+                const j=Math.floor(Math.random()*(i+1));
+                [array[i], array[j]]=[array[j], array[i]]
+            }}
+            shuffle(objetDoubles);
+            const memoryGame=document.getElementById('memory-game');
+            objetDoubles.forEach(objet=>{
+                const card=document.createElement('div')
+                card.classList.add('card')
+                card.dataset.card=objet
+                card.addEventListener('click', handleCardClick);
+                const cardInner=document.createElement('div')
+                cardInner.textContent=objet
+                cardInner.classList.add('card-Inner')
+                card.appendChild(cardInner)
+                memoryGame.appendChild(card)
+           })
+           let selectedCards=[];
+           let ittemps=0;
+           function handleCardClick(){
+                if(selectedCards.length < 2 && !this.classList.contains('flipped')){
+                    this.classList.add("flipped")
+                    selectedCards.push(this)
+                    if(selectedCards.length===2){
+                        setTimeout(()=>{
+                            const[firstCard, secondCard] = selectedCards
+                            if(firstCard.dataset.card=== secondCard.dataset.card){
+                                firstCard.classList.add('matched')
+                                secondCard.classList.add('matched')
+                                checkwin()
+                            }else{
+                                firstCard.classList.remove('flipped')
+                                secondCard.classList.remove('flipped')
+                            }
+                            selectedCards=[]
+                            ittemps++
+                            document.getElementById("ittemps").textContent = "Nombre de tentaive : " + ittemps
+                        },1000)
+                    }
+                
+                }
+           }
+        function checkwin(){
+            const matchedCards = document.querySelectorAll('.matched')
+            if(matchedCards.length === objets.length *2){
+                document.getElementById("message").textContent='Félécitation ! vous avez gagné'
+            }
+        }
+           
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap');
+            *{
+                margin: 0px;
+                padding: 0px;
+                box-sizing: border-box;
+                font-family: 'Poppins', sans-serif;
+                transition: 0.6s;
+            }
+            body{
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                flex-direction: column;
+                background-color: #4070f4;
+                height: 100vh;
+            }
+            .memory-game{
+                display: flex;
+                flex-wrap: wrap;
+                padding: 0 15%;
+                margin: 0 auto;
+                justify-content: center;
+                border-radius: 6px;
+            }
+            .card{
+                width: 200px;
+                height: 100px;
+                margin: 5px;
+                position: relative;
+                cursor: pointer;
+                font-weight: bold;
+            }
+            .card .card-Inner{
+                background:url(minion.jpg);
+                background-position: center;
+                background-size: cover;
+                height: 100%;
+                width: 100%;
+                position: absolute;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-size: 35px;
+                color: transparent;
+                transition: color 0.3s ease;
+                border-radius: 6px;
+
+            }
+            .card.flipped .card-Inner{
+                color: black;
+                background: #fff;
+                border-radius: 6px;
+            }
+            #message, #ittemps{
+                margin-bottom: 20px;
+                color: #fff;
+                font-size: 40px;
+            }
+    </style>
+</body>
+</html>
